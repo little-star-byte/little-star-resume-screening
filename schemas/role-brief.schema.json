@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Role Brief",
+  "type": "object",
+  "required": [
+    "role_title",
+    "status",
+    "version",
+    "source",
+    "must_have",
+    "dimensions"
+  ],
+  "properties": {
+    "role_title": {
+      "type": "string"
+    },
+    "job_group": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "pending_confirmation",
+        "confirmed",
+        "archived"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "location": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "mission": {
+      "type": "string"
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "must_have": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "requirement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "requirement": {
+            "type": "string"
+          },
+          "judgement": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "classification": {
+            "enum": [
+              "可进入",
+              "阻断",
+              "面试问题"
+            ]
+          },
+          "scoring": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "weight"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "look_for": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "interview_only": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "面试问题类要求；不进入简历评分，复筛阶段可生成岗位相关面试问题，须用户确认。"
+    },
+    "safety_review": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blocked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interview_only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pending_clarification": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "confirmed_by": {
+          "type": "string"
+        },
+        "confirmed_at": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

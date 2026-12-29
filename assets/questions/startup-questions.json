@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.1",
+  "title": "开始简历筛选",
+  "mode": "wizard",
+  "fallback": "numbered_text",
+  "jd_retry_policy": {
+    "max_attempts": 3,
+    "on_exhausted": "close"
+  },
+  "steps": [
+    {
+      "id": "jd",
+      "title": "步骤 1/5 · 目标岗位 JD",
+      "type": "file_or_text",
+      "required": true,
+      "question": "请提供目标岗位的 JD。可以上传文件、粘贴文本，或说明有多个 JD。",
+      "options": [
+        {"value": "provide", "label": "上传或粘贴 JD"},
+        {"value": "multiple", "label": "我有多个岗位 JD"},
+        {"value": "cancel", "label": "暂不处理"}
+      ],
+      "missing_policy": "最多追问 3 轮；仍无有效 JD 则关闭本次对话，不生成标准。"
+    },
+    {
+      "id": "stage",
+      "title": "步骤 2/5 · 筛选阶段",
+      "type": "single_select",
+      "required": true,
+      "question": "本批简历属于哪个阶段？",
+      "show_if": {"jd": ["provide", "multiple"]},
+      "options": [
+        {"value": "initial", "label": "未初筛"},
+        {"value": "re_screened", "label": "复筛评估（不重新分流）"},
+        {"value": "unknown", "label": "不确定"}
+      ],
+      "default": "unknown"
+    },
+    {
+      "id": "job_groups",
+      "title": "步骤 3/5 · 岗位范围",
+      "type": "single_select",
+      "required": true,
+      "question": "这批简历属于一个岗位，还是多个岗位？",
+      "options": [
+        {"value": "single", "label": "单一岗位"},
+        {"value": "multiple", "label": "多个岗位"}
+      ]
+    },
+    {
+      "id": "additional_requirements",
+      "title": "步骤 4/5 · 补充筛选要求",
+      "type": "text",
+      "required": false,
+      "question": "是否还有补充筛选要求？就人力资源和社会保障部门的相关招聘合规要求，本工具仅支持与岗位工作直接相关、可在简历中验证的条件。",
+      "placeholder": "例如：优先航司/OTA 背景；有流量计费经验；抗压能力强"
+    },
+    {
+      "id": "resume_source",
+      "title": "步骤 5/5 · 简历来源",
+      "type": "file_or_text",
+      "required": true,
+      "question": "请选择简历来源。",
+      "options": [
+        {"value": "folder", "label": "提供文件夹路径"},
+        {"value": "files", "label": "上传简历文件"},
+        {"value": "paste", "label": "粘贴简历文本"}
+      ]
+    },
+    {
+      "id": "standard_confirmation",
+      "title": "确认标准",
+      "type": "confirm",
+      "required": true,
+      "question": "请确认或修改岗位标准，包括每条硬门槛的 80% 最低标准和额外说明。未确认前不会开始初筛。",
+      "actions": [
+        {"value": "confirm", "label": "确认并保存标准"},
+        {"value": "edit", "label": "返回修改"},
+        {"value": "cancel", "label": "取消"}
+      ]
+    }
+  ]
+}
+

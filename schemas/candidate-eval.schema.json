@@ -1,0 +1,218 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Candidate Evaluation",
+    "type": "object",
+    "required": [
+        "candidate_id",
+        "job_group",
+        "gate_status",
+        "gate_items",
+        "dimensions",
+        "one_line_reason",
+        "strongest_signal",
+        "main_gap",
+        "next_step"
+    ],
+    "properties": {
+        "candidate_id": {
+            "type": "string"
+        },
+        "display_name": {
+            "type": "string"
+        },
+        "gate_status": {
+            "enum": [
+                "PASS",
+                "REVIEW",
+                "FAIL",
+                "UNKNOWN"
+            ]
+        },
+        "gate_items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "status"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "requirement": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "enum": [
+                            "PASS",
+                            "CONDITIONAL_PASS",
+                            "REVIEW",
+                            "FAIL",
+                            "UNKNOWN"
+                        ]
+                    },
+                    "evidence": {
+                        "type": "string"
+                    },
+                    "satisfaction_rate": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100,
+                        "description": "该门槛的满足率；80-99 可进入四维评分并附说明。"
+                    },
+                    "minimum_standard": {
+                        "type": "string",
+                        "description": "该门槛的 80% 最低标准，例如本科对应大专，8 年对应 6.4 年。"
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "未达到 100% 但达到 80% 时的额外说明。"
+                    }
+                }
+            }
+        },
+        "dimensions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "weight",
+                    "score",
+                    "evidence_type",
+                    "evidence"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "weight": {
+                        "type": "number"
+                    },
+                    "score": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 1,
+                        "maximum": 4
+                    },
+                    "evidence_type": {
+                        "enum": [
+                            "DIRECT",
+                            "INDIRECT",
+                            "NA"
+                        ]
+                    },
+                    "evidence": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "one_line_reason": {
+            "type": "string"
+        },
+        "strongest_signal": {
+            "type": "string"
+        },
+        "main_gap": {
+            "type": "string"
+        },
+        "verify": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "interview_probes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "复筛阶段生成的面试问题；须与岗位标准、简历证据或待核实项关联，并经用户确认。"
+        },
+        "next_step": {
+            "type": "string"
+        },
+        "human_decision": {
+            "type": "string"
+        },
+        "override_reason": {
+            "type": "string"
+        },
+        "job_group": {
+            "type": "string"
+        },
+        "stage": {
+            "enum": [
+                "initial",
+                "re_screened",
+                "unknown"
+            ]
+        },
+        "prior_screen_note": {
+            "type": "string"
+        },
+        "timeline_findings": {
+            "type": "array",
+            "description": "时间线核验结果：仅记录时间线连续性和时间重叠，不自动扣分。",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "type",
+                    "finding",
+                    "impact",
+                    "status"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "enum": [
+                            "timeline_gap",
+                            "timeline_overlap"
+                        ]
+                    },
+                    "finding": {
+                        "type": "string"
+                    },
+                    "impact": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "enum": [
+                            "待后续核实",
+                            "已核实",
+                            "需人工复核"
+                        ]
+                    },
+                    "evidence": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "conditional_gate_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "以 CONDITIONAL_PASS 通过的门槛数量。"
+        },
+        "gate_notes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "80%-99% 门槛的额外说明。"
+        }
+    }
+}

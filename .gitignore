@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.resume-cache/
+resume-screening-workspace/
+runs/
+texts/
+*.xlsx
+*.pdf
+*.docx
+.env

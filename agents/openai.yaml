@@ -1,0 +1,8 @@
+interface:
+  display_name: "招聘简历筛选小助手｜little_star_byte"
+  short_description: "本地简历初筛与复筛评估"
+  brand_color: "#1B1D80"
+  default_prompt: "Use $little-star-resume-screening: 先索取目标岗位 JD（必选，最多追问 3 轮）；用户确认标准前不要读取简历或运行脚本。按制定标准→初筛→复筛评估推进；每条硬门槛按 80% 最低标准独立判断；重点看项目经历和工作履历，学历只用于硬门槛和时间重叠验证；初筛运行 export_initial_delivery.py，交付目录只保留中文 Excel 和 A/B/C 原简历文件夹，并输出路径、自动打开文件夹；复筛可生成面试重点、面试问题和追问建议。"
+
+policy:
+  allow_implicit_invocation: true
